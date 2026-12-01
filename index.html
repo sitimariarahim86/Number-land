@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Safaa Safiyyah Number Land</title>
+<meta name="description" content="A cute maths game for little learners (ages 5 to 6): number patterns, time, shapes, graphs and more. By The Safaa Safiyyah Publication.">
+<meta name="theme-color" content="#9b6bd6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Number Land">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* self-hosted fonts (work offline) */
+@font-face{font-family:'Fredoka';font-weight:400;font-display:swap;src:url(fonts/fredoka-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fredoka';font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fredoka';font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--pk:#ff8fc7;--pu:#9b6bd6;--dk:#4b2e83;--lp:#e3d3ff;--gold:#ffd84d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Fredoka','Baloo 2','Nunito','Comic Neue','Trebuchet MS',system-ui,sans-serif;color:var(--dk);
+ background:radial-gradient(circle at 12% 18%,#ffd6ec 0 80px,transparent 81px),radial-gradient(circle at 90% 12%,#e3d3ff 0 110px,transparent 111px),radial-gradient(circle at 85% 88%,#ffd6ec 0 120px,transparent 121px),radial-gradient(circle at 8% 85%,#e3d3ff 0 90px,transparent 91px),linear-gradient(160deg,#f6ecff,#ffe6f3);background-attachment:fixed;
+ -webkit-user-select:none;user-select:none}
+#app{max-width:780px;margin:0 auto;padding:12px 14px 78px;min-height:100vh}
+.screen{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+footer{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:12px;font-weight:600;letter-spacing:.04em;padding:9px 8px;background:rgba(255,255,255,.88);color:var(--dk);border-top:3px solid var(--lp);z-index:5;-webkit-user-select:none;user-select:none}
+/* buttons */
+.btn{font-family:inherit;font-weight:600;color:#fff;border:4px solid #fff;border-radius:28px;cursor:pointer;font-size:24px;padding:14px 22px;min-height:68px;box-shadow:0 7px 0 rgba(75,46,131,.28),0 10px 18px rgba(155,107,214,.25);transition:transform .12s,box-shadow .12s;text-shadow:0 2px 0 rgba(75,46,131,.25)}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(75,46,131,.28)}
+.btn.pink{background:linear-gradient(180deg,#ff9ed0,#ff6fae)}.btn.purple{background:linear-gradient(180deg,#b891ee,#8a5cc8)}.btn.gold{background:linear-gradient(180deg,#ffd84d,#ffb020);color:var(--dk);text-shadow:none}
+.btn.big{width:100%;font-size:28px;min-height:78px}.btn.small{font-size:22px;min-height:58px;padding:8px 22px}
+/* home */
+.home{text-align:center;padding-top:10px}
+.logo{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(155,107,214,.35))}
+.mascot{width:min(56vw,250px);margin:0 auto;animation:float 3s ease-in-out infinite}.mascot.big{width:min(46vw,200px)}
+@keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
+.brand1{font-size:34px;font-weight:600;color:var(--pu);margin-top:6px}
+.brand2 .w{display:inline-block;white-space:nowrap}
+.brand2{margin:0;font-size:clamp(34px,10.2vw,66px);line-height:1.05;font-weight:700;letter-spacing:.02em}
+.brand2 b{display:inline-block;animation:bounce 2.4s ease-in-out infinite;text-shadow:3px 3px 0 #fff}
+.brand2 b:nth-child(2n){animation-delay:.2s}.brand2 b:nth-child(3n){animation-delay:.4s}.brand2 i{display:inline-block;width:.3em}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.sub{font-size:19px;font-weight:600;color:var(--pu);margin:10px 0 22px}.sub .ar{font-size:24px}
+.langs{display:grid;gap:16px;max-width:420px;margin:0 auto}
+.langs .ar{font-size:36px;line-height:1.4}
+/* top bar */
+.topbar{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+.back{width:56px;height:56px;border-radius:50%;border:4px solid #fff;background:var(--pu);color:#fff;font-size:38px;line-height:1;cursor:pointer;box-shadow:0 5px 0 rgba(75,46,131,.28);flex:none;font-family:inherit;padding:0 0 4px}
+.back:active{transform:translateY(3px)}
+.ttl{flex:1;text-align:center;font-size:28px;font-weight:700}.ttl.ar{font-size:34px}.sp{width:56px;flex:none}
+.prog{flex:1;text-align:center}.bar{height:18px;border-radius:12px;background:#fff;border:3px solid var(--lp);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff9ed0,#b891ee);border-radius:12px;transition:width .4s}
+.prog small{font-size:15px;font-weight:600;color:var(--pu)}.prog small.ar{font-size:19px}
+.sc{display:flex;align-items:center;gap:4px;font-size:26px;font-weight:700;flex:none;min-width:70px;justify-content:flex-end}
+.st{width:36px;height:36px}.st.sm{width:30px;height:30px}.st.xl{width:78px;height:78px}
+/* themes */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{font-family:inherit;color:var(--dk);background:#fff;border:5px solid var(--c);border-radius:30px;padding:10px 8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:19px;font-weight:700;box-shadow:0 7px 0 rgba(75,46,131,.18);transition:transform .12s}
+.card:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(75,46,131,.18)}
+.card .art{width:96px;height:96px}.card .ar{font-size:23px;line-height:1.5}
+/* levels */
+.lvhead{display:flex;align-items:center;justify-content:center;gap:12px;font-size:32px;font-weight:700;margin-bottom:18px}.lvhead .art{width:78px;height:78px}.lvhead .ar{font-size:38px}
+.levels{display:grid;gap:18px;max-width:520px;margin:0 auto}
+.lv{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px}.lv .stars{display:flex;gap:4px}.lv .st{width:34px;height:34px}
+.lv .lt{font-size:30px}.lv .ld{font-size:18px;font-weight:500;opacity:.95}.lv .ar{line-height:1.5}.lv .lt.ar{font-size:36px}.lv .ld.ar{font-size:24px}
+.bst{font-size:15px;background:rgba(255,255,255,.75);color:var(--dk);border-radius:12px;padding:2px 12px;text-shadow:none;margin-top:4px}
+/* game */
+.pic{width:min(62vw,290px);aspect-ratio:1;margin:6px auto 12px;background:#fff;border:6px solid var(--lp);border-radius:38px;padding:12px;box-shadow:0 8px 0 rgba(155,107,214,.25)}
+.pic .art{width:100%;height:100%;display:block}
+.pic.yay{animation:yay .6s}
+@keyframes yay{30%{transform:scale(1.1) rotate(-3deg)}60%{transform:scale(1.05) rotate(3deg)}}
+.prompt{text-align:center;font-size:24px;font-weight:600;margin:6px 0 12px;color:var(--pu)}.prompt.ar{font-size:30px}
+.opts{display:grid;gap:12px;max-width:520px;margin:0 auto}
+.opt{font-family:inherit;font-size:34px;font-weight:700;color:var(--dk);background:#fff;border:5px solid var(--lp);border-radius:26px;min-height:76px;padding:6px 14px;cursor:pointer;box-shadow:0 6px 0 rgba(155,107,214,.28)}
+.opt.ar{font-size:44px;line-height:1.5}
+.opt:active{transform:translateY(4px)}.opt.ok{background:#c9f5d2;border-color:#4fc46b}.opt.bad{background:#ffe0e0;border-color:#ff8f8f;animation:shake .45s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wordline{text-align:center;font-size:58px;font-weight:700;min-height:92px;margin:6px 0 10px;display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:0}
+.wordline.lat{letter-spacing:.1em}.wordline.ar{font-size:76px;line-height:1.5}
+.run{white-space:pre-wrap}
+.blank{display:inline-block;min-width:.85em;height:.95em;border-bottom:6px dashed var(--pk);margin:0 .12em;vertical-align:bottom}
+.wordline.done{color:#2fa85a;animation:yay .6s}
+.bubs,.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:560px;margin:0 auto}
+.bub,.tile{font-family:inherit;font-weight:700;color:#fff;border:4px solid #fff;cursor:pointer;background:linear-gradient(180deg,#b891ee,#8a5cc8);box-shadow:0 6px 0 rgba(75,46,131,.3);font-size:40px}
+.bub{width:78px;height:78px;border-radius:50%}.bub.ar{font-size:42px;line-height:1.2;width:auto;min-width:78px;padding:0 16px;border-radius:40px}
+.tile{min-width:78px;height:86px;border-radius:24px;padding:0 14px;font-size:50px;line-height:1.5;background:linear-gradient(180deg,#ff9ed0,#ff6fae)}
+.bub:disabled,.tile:disabled{opacity:.25;box-shadow:none;cursor:default}
+.bub:active,.tile:active{transform:translateY(4px)}.bub.bad,.tile.bad{animation:shake .45s;background:#ff8f8f}
+.ansline{text-align:center;font-size:72px;min-height:110px;margin:6px 0 10px}.ansline .dots{color:var(--lp);font-size:44px}.ansline.done{color:#2fa85a;animation:yay .6s}
+.dash{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:8px;min-height:56px;margin:4px 0 12px}
+.dash u{display:inline-block;width:34px;height:44px;border-bottom:6px solid var(--pk);text-decoration:none;font-size:38px;font-weight:700;text-align:center;line-height:1.1}
+.dash u.f{color:var(--pu)}.dash em{font-style:normal;font-size:38px;font-weight:700;width:18px;text-align:center}.dash em.sp{width:22px}
+.ans{display:block;width:min(92%,460px);margin:0 auto 14px;font-family:inherit;font-size:38px;font-weight:700;text-align:center;color:var(--dk);border:5px solid #cdb4f6;border-radius:26px;padding:10px 14px;outline:none;background:#fff;-webkit-user-select:text;user-select:text}
+.ans:focus{border-color:var(--pk)}.ans.bad{animation:shake .45s;border-color:#ff8f8f}.ans.okk{border-color:#4fc46b;background:#e4f9e9}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+#toast{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);pointer-events:none;z-index:20}
+#toast span{display:block;font-size:44px;font-weight:700;color:#fff;padding:12px 30px;border-radius:40px;border:5px solid #fff;box-shadow:0 8px 24px rgba(75,46,131,.35);white-space:nowrap}
+#toast span.ar{font-size:50px;line-height:1.5}
+#toast.ok span{background:linear-gradient(180deg,#5fd88a,#2fa85a)}#toast.no span{background:linear-gradient(180deg,#ffb0b0,#ff7f9f);font-size:32px}
+#toast.ok,#toast.no{animation:toast 1.25s ease forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+/* end */
+.end{text-align:center;padding-top:10px}.bigstars{display:flex;justify-content:center;gap:8px;margin:8px 0}
+.bigstars .st:nth-child(2){transform:translateY(-10px) scale(1.15)}
+.end h2{font-size:42px;margin:6px 0}.end h2.ar{font-size:50px}.score{font-size:34px;font-weight:700;color:var(--pu);margin-bottom:18px}
+.endbtns{display:grid;gap:14px;max-width:420px;margin:0 auto}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear infinite}
+@keyframes fall{to{top:105%;margin-left:40px}}
+@media (max-width:480px){.wordline{font-size:46px}.wordline.ar{font-size:62px}.ansline{font-size:58px}.opt{font-size:30px}.opt.ar{font-size:40px}.ttl{font-size:23px}.bub{width:68px;height:68px;font-size:34px}.tile{min-width:68px;height:76px;font-size:44px}#toast span{font-size:36px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.install{margin:18px auto 0;display:block}.install[hidden],.iosnote[hidden]{display:none}.iosnote{font-size:15px;font-weight:600;color:var(--pu);margin:14px 0 0}
+html{overscroll-behavior:none}
+
+/* ===== Number Land additions ===== */
+.sub{margin:10px 0 22px}
+.lvhead .art.sm{width:78px;height:78px}
+.qvis{margin:0 auto 12px;max-width:560px}
+.qvis.yay{animation:yay .6s}
+.numcard{width:min(60vw,220px);margin:6px auto 12px;background:#fff;border:6px solid var(--lp);border-radius:38px;box-shadow:0 8px 0 rgba(155,107,214,.25);text-align:center;font-size:96px;font-weight:700;line-height:1.25;color:var(--pu)}
+.numcard.small{width:auto;max-width:92%;font-size:40px;padding:6px 26px;line-height:1.3;display:table}
+/* tile rows (sequences & patterns) */
+.trow{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.tl{width:min(62px,calc((100vw - 40px - 6px*var(--n,5))/var(--n,5)));aspect-ratio:1;background:#fff;border:4px solid var(--lp);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,6.4vw,34px);font-weight:700;color:var(--dk);box-shadow:0 4px 0 rgba(155,107,214,.25)}
+.tl.q{background:#fff0f8;border:4px dashed var(--pk);color:#ff6fae}
+.tl.shape{padding:3px;font-size:0}.tl .shp{width:100%;height:100%}
+.dirbar{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:600;color:var(--pu);margin:8px 0 2px}
+.dirbar .arr{width:90px;height:20px}.dirbar.big{font-size:22px;margin:6px 0 10px}.dirbar.big .arr{width:110px}
+.startnote{display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px;font-weight:600;color:var(--pu);margin:2px 0 8px}.startnote .arr{width:90px;height:20px}
+/* answer options */
+.opts{display:grid;gap:12px;max-width:560px;margin:0 auto}
+.opts.num{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
+.opts.num .opt{font-size:42px}
+.opts.cards{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+.opts.cards .opt{font-size:60px;min-height:110px}
+.opts.words{grid-template-columns:1fr}
+.opts.signs{grid-template-columns:repeat(3,1fr)}.opts.signs .opt{font-size:64px;min-height:96px}
+.opts.eo{grid-template-columns:1fr 1fr}.opts.eo .opt{font-size:42px;min-height:96px}
+.opts.eo .opt:first-child{border-color:var(--pk)}.opts.eo .opt:last-child{border-color:#8fc9ff}
+.opts.shapes{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}.opts.shapes .opt{padding:8px;min-height:92px}.opts.shapes .shp{width:100%;max-width:70px;height:auto}
+.opts.groups{grid-template-columns:1fr}.opts.groups .opt{padding:10px 6px}.opts.groups .grp{width:100%;height:auto}
+.opts.orbs{grid-template-columns:repeat(5,1fr);gap:8px}.opts.orbs .opt{min-height:0;padding:3px;border-width:4px;border-radius:20px;box-shadow:0 4px 0 rgba(155,107,214,.28)}.opts.orbs .shp{width:100%;height:auto;display:block}
+.opts.clocks{grid-template-columns:repeat(3,1fr);gap:10px}.opts.clocks .opt{padding:4px;min-height:0}.opts.clocks .clk{width:100%;height:auto;display:block}
+.opts.stack{grid-template-columns:1fr}.opts.stack .opt{padding:8px 6px}.opts.stack .rib{width:100%;height:auto;display:block}
+.opts.items,.opts.items2{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.opts.items .opt,.opts.items2 .opt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;font-size:20px}
+.opt .wi{width:76px;height:76px}.opt .wn{font-size:16px;font-weight:600;color:var(--pu)}
+.opts.items2{max-width:420px}
+.opt.words{font-size:36px}
+/* clock / scale / chart / scene */
+.clkbox{width:min(62vw,260px);margin:6px auto 8px;background:#fff;border:6px solid var(--lp);border-radius:50%;box-shadow:0 8px 0 rgba(155,107,214,.25);padding:6px}.clkbox .clk{width:100%;height:auto;display:block}
+.scales{display:flex;flex-direction:column;align-items:center;gap:4px}.scl{width:min(92vw,360px);height:auto}.scl.small{width:min(78vw,280px)}
+.chart,.scene{background:#fff;border:5px solid var(--lp);border-radius:28px;padding:8px;box-shadow:0 7px 0 rgba(155,107,214,.25);margin:4px auto}
+.chart svg,.scene svg{width:100%;height:auto;display:block}
+.chart .bond{max-width:340px;margin:0 auto}
+.stmt{text-align:center;font-size:44px;font-weight:600;color:var(--dk);display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px 0 6px}
+.stmt b{background:#fff;border:5px solid var(--lp);border-radius:22px;padding:0 20px;color:var(--pu);font-size:56px;line-height:1.3}.stmt b.d{border-color:var(--pk)}
+.stmt i{font-style:normal;background:#fff0f8;border:5px dashed var(--pk);border-radius:22px;padding:0 24px;color:#ff6fae;font-size:56px}
+.stmt .upd{width:40px;height:40px}
+.cmp{display:flex;justify-content:center;align-items:center;gap:16px;margin:8px 0 12px}.cmp b{font-size:72px;background:#fff;border:6px solid var(--lp);border-radius:28px;padding:0 24px;color:var(--pu);line-height:1.3}.cmp i{font-style:normal;font-size:60px;font-weight:700;color:#ff6fae;background:#fff0f8;border:5px dashed var(--pk);border-radius:22px;padding:0 20px}
+/* keypad */
+.kdisp{width:min(60%,200px);margin:4px auto 12px;min-height:84px;background:#fff;border:6px solid #cdb4f6;border-radius:26px;text-align:center;font-size:62px;font-weight:700;line-height:1.3;color:var(--dk)}
+.kdisp .ph{color:#e1d4f7}.kdisp.bad{animation:shake .45s;border-color:#ff8f8f}.kdisp.okk{border-color:#4fc46b;background:#e4f9e9}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:0 auto}
+.key{font-family:inherit;font-size:34px;font-weight:700;color:#fff;border:4px solid #fff;border-radius:22px;min-height:62px;cursor:pointer;background:linear-gradient(180deg,#b891ee,#8a5cc8);box-shadow:0 5px 0 rgba(75,46,131,.3)}
+.key:active{transform:translateY(4px)}.key.clr{background:linear-gradient(180deg,#ffd84d,#ffb020);color:var(--dk)}.key.go{background:linear-gradient(180deg,#ff9ed0,#ff6fae)}
+/* order */
+.slots{display:flex;justify-content:center;gap:6px;margin:6px 0 14px;flex-wrap:wrap}
+.slot{min-width:46px;height:62px;padding:0 4px;border:4px dashed var(--pk);border-radius:18px;background:#fff;font-size:34px;font-weight:700;color:var(--pu);display:flex;align-items:center;justify-content:center}.slot.f{border-style:solid;border-color:#4fc46b;background:#e4f9e9}
+.slots.done .slot{animation:yay .6s}
+.tile{min-width:78px;height:78px;border-radius:22px;padding:0 14px;font-size:40px;font-family:inherit;font-weight:700;color:#fff;border:4px solid #fff;cursor:pointer;background:linear-gradient(180deg,#ff9ed0,#ff6fae);box-shadow:0 6px 0 rgba(75,46,131,.3)}
+.tiles.num{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:560px;margin:0 auto}
+/* story */
+.storytxt{background:#fff;border:5px solid var(--lp);border-radius:26px;padding:12px 16px;font-size:28px;font-weight:600;line-height:1.35;text-align:center;margin:6px auto 14px;box-shadow:0 6px 0 rgba(155,107,214,.25)}
+.storytxt b{color:#ff6fae;font-size:34px}
+.story-pic{width:min(34vw,130px);margin:0 auto 6px;background:#fff;border:5px solid var(--lp);border-radius:28px;padding:8px}.story-pic .art{width:100%;height:auto;display:block}
+.pic-row{margin:2px auto 6px;background:#fff;border:5px solid var(--lp);border-radius:22px;padding:6px 8px}.pic-row svg{width:100%;height:auto;display:block}
+.wordline{letter-spacing:.06em}
+@media (max-width:480px){.numcard{font-size:84px}.stmt{font-size:32px}.stmt b,.stmt i{font-size:44px}.cmp b{font-size:56px}.storytxt{font-size:24px}.storytxt b{font-size:28px}.opts.cards .opt{font-size:52px}.opts.num .opt{font-size:36px}.prompt{font-size:22px}.opt.words{font-size:30px}}
+
+.opts.num .opt{padding:6px 4px}.tile{min-width:70px;height:70px;font-size:36px}
+</style></head>
+<body><div id="app"></div>
+<footer>&copy; THE SAFAA SAFIYYAH PUBLICATION. All rights reserved.</footer>
+<script>
+// ===== Original illustrations (drawn with code) — Safaa Safiyyah Word Wonderland =====
+const K='#4b2e83',W='#ffffff',PK='#ff8fc7',LPK='#ffd3ea',PU='#9b6bd6',LP='#e3d3ff',Y='#ffd84d',O='#ffa94d',G='#86d67a',DG='#3fa65a',B='#7cc8ff',DB='#4f8fd8',BR='#b07a4a',DBR='#7b4f2c',SK='#f7cfa6',RD='#ff6b6b',GR='#cfcfdc',DGR='#8c8ca3',TL='#5ed6c8',CR='#fff3d6',INK='#2d1b4e';
+const NS='stroke="none"';
+const C=(x,y,r,f,a='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${a}/>`;
+const E=(x,y,rx,ry,f,a='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${a}/>`;
+const R=(x,y,w,h,f,rx=0,a='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${a}/>`;
+const P=(d,f='none',a='')=>`<path d="${d}" fill="${f}" ${a}/>`;
+const Ln=(x1,y1,x2,y2,a='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${a}/>`;
+const eyes=(a,b,y,r=3.4)=>[a,b].map(x=>C(x,y,r,INK,NS)+C(x+r*.3,y-r*.35,r*.36,W,NS)).join('');
+const smile=(x,y,w,a='')=>P(`M${x-w} ${y}Q${x} ${y+w*.9} ${x+w} ${y}`,'none',a);
+const blush=(a,b,y)=>E(a,y,4.5,3,PK,'stroke="none" opacity=".55"')+E(b,y,4.5,3,PK,'stroke="none" opacity=".55"');
+const T=(x,y,s,inner)=>`<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+const rot=(a,cx,cy,inner)=>`<g transform="rotate(${a} ${cx} ${cy})">${inner}</g>`;
+// union of circles: outline first, then fill (no inner lines)
+const blob=(items,f)=>items.map(i=>C(i[0],i[1],i[2],f,'stroke-width="5"')).join('')+items.map(i=>C(i[0],i[1],i[2],f,NS)).join('');
+const star=(cx,cy,R1,r1,f=Y,a='')=>{let p=[];for(let i=0;i<10;i++){const ang=-Math.PI/2+i*Math.PI/5,r=i%2?r1:R1;p.push((cx+r*Math.cos(ang)).toFixed(1)+' '+(cy+r*Math.sin(ang)).toFixed(1));}return P('M'+p.join('L')+'Z',f,a);};
+const ART={};
+
+// ---------- BODY PARTS ----------
+// ===== Number Land illustrations (all drawn in code, original) =====
+const face=(x,y,s=1)=>eyes(x-8*s,x+8*s,y,3*s)+P(`M${x-4*s} ${y+6*s}Q${x} ${y+10*s} ${x+4*s} ${y+6*s}`,'none','stroke-width="2"');
+// ---------- OBJECTS (story sums, weights) ----------
+ART.apple=()=>P('M50 30Q20 22 16 54Q14 84 40 90Q50 94 60 90Q86 84 84 54Q80 22 50 30Z',RD)+P('M50 30Q48 18 56 10','none','stroke="#7b4f2c" stroke-width="4"')+P('M54 22Q70 8 82 20Q66 32 54 22Z',G)+E(34,50,6,10,'#ff9a9a','stroke="none" transform="rotate(20 34 50)"');
+ART.ball=()=>C(50,50,38,PK)+P('M50 12Q30 50 50 88','none')+P('M12 50Q50 70 88 50','none')+P('M18 28Q50 44 82 28','none')+C(36,32,5,W,'stroke="none" opacity=".6"');
+ART.balloon=()=>P('M50 8Q18 10 20 44Q22 68 50 78Q78 68 80 44Q82 10 50 8Z',PK)+P('M44 78L50 86L56 78Z',PK)+P('M50 86Q40 92 52 98','none','stroke-width="2.5"')+E(36,32,6,10,W,'stroke="none" opacity=".6" transform="rotate(20 36 32)"');
+ART.flower=()=>[0,72,144,216,288].map(a=>rot(a,50,42,E(50,22,13,17,PK))).join('')+C(50,42,12,Y)+P('M50 56L50 94','none','stroke="#3fa65a" stroke-width="5"')+P('M50 80Q66 70 76 76Q66 90 50 80Z',G);
+ART.fish=()=>P('M78 50L96 32L96 68Z',O)+E(46,50,36,24,B)+P('M30 50Q46 40 62 50','none','stroke-width="2"')+eyes(32,32,46,3.6)+P('M24 58Q28 62 32 58','none','stroke-width="2.2"')+P('M52 30Q62 20 68 34','none');
+ART.car=()=>P('M8 62L8 50Q8 44 16 44L28 44L38 28Q40 26 44 26L64 26Q68 26 70 29L80 44L88 46Q94 48 94 54L94 62Z',PK)+P('M36 44L44 32L62 32L72 44Z',LP,'stroke-width="2.2"')+C(28,66,11,K)+C(28,66,4.5,W,NS)+C(74,66,11,K)+C(74,66,4.5,W,NS);
+ART.book=()=>R(14,18,72,66,PU,8)+R(22,18,64,60,'#fff',4,'stroke-width="2.4"')+R(14,18,12,66,'#7a4fc0',6)+P('M36 36L74 36M36 48L74 48M36 60L62 60','none','stroke="#cdb4f6" stroke-width="4"');
+ART.cupcake=()=>P('M24 56L32 92L68 92L76 56Z',Y)+P('M38 58L42 92M50 58L50 92M62 58L58 92','none','stroke-width="1.8"')+P('M20 56Q14 36 34 34Q36 14 52 18Q70 12 70 34Q88 36 80 56Z',PK)+C(50,20,6,RD);
+ART.duck=()=>E(46,68,34,22,Y)+C(60,36,22,Y)+P('M76 36L94 42L76 48Z',O)+eyes(64,64,32,3.4)+P('M20 62Q14 46 28 52','none')+P('M30 70Q46 80 62 68','none','stroke-width="2"')+blush(0,64,42);
+ART.star=()=>star(50,52,44,19,Y)+face(50,52,1);
+ART.watermelon=()=>P('M8 40Q50 112 92 40Z',DG)+P('M16 42Q50 100 84 42Z',RD)+P('M8 40L92 40','none','stroke="#fff" stroke-width="3"')+[[34,56],[50,66],[66,56],[50,50]].map(p=>E(p[0],p[1],2.6,4,K,NS)).join('');
+ART.feather=()=>P('M20 86Q10 40 56 14Q92 8 88 36Q80 76 24 88','#cde9ff')+P('M20 88L74 30','none','stroke-width="2.6"')+P('M40 66L58 62M50 52L70 46M32 76L46 74','none','stroke-width="2"');
+ART.pencil=()=>rot(40,50,50,R(40,6,20,66,Y,3)+P('M40 72L60 72L50 94Z',SK)+P('M45 86L55 86L50 94Z',K,NS)+R(40,6,20,12,PK,3)+Ln(50,18,50,72,'stroke-width="1.8"'));
+ART.cup=()=>P('M20 24L28 86Q50 96 72 86L80 24Z',TL)+P('M80 36Q98 36 92 58Q88 68 76 66','none','stroke-width="5"')+E(50,24,30,7,'#9ef0e6')+P('M30 50Q50 58 70 50','none','stroke="#fff" stroke-width="3"');
+ART.gift=()=>R(14,38,72,52,PK,6)+R(10,26,80,16,PU,5)+R(44,26,12,64,Y,0,'stroke-width="2.4"')+P('M50 26Q30 6 26 22Q30 28 50 26Q70 28 74 22Q70 6 50 26Z',Y);
+ART.clip=()=>P('M30 62L30 30Q30 14 46 14Q62 14 62 30L62 70Q62 82 50 82Q38 82 38 70L38 36','none','stroke="#7a4fc0" stroke-width="7"');
+ART.cube=()=>R(18,28,64,64,B,10)+P('M30 44L70 44','none','stroke="#fff" stroke-width="4"');
+ART.kite=()=>P('M50 6L82 38L50 74L18 38Z',PK)+P('M50 6L50 74M18 38L82 38','none','stroke-width="2"')+P('M50 74Q40 84 52 90Q60 94 56 100','none','stroke-width="2.4"')+P('M44 84L50 82L52 90Z',Y,'stroke-width="2"');
+// ---------- TOPIC ICONS ----------
+const numTile=(x,y,s,txt,f,rotA=0)=>`<g transform="rotate(${rotA} ${x+s/2} ${y+s/2})">${R(x,y,s,s,f,10)}<text x="${x+s/2}" y="${y+s*0.74}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${s*0.7}" fill="${K}" stroke="none">${txt}</text></g>`;
+ART.iseq=()=>numTile(6,34,28,'1',LPK,-6)+numTile(36,34,28,'2',Y)+numTile(66,34,28,'3',B,6)+P('M20 82L80 82M72 76L82 82L72 88','none','stroke="#ff6fae" stroke-width="4"');
+ART.ishape=()=>C(22,50,15,PK)+P('M50 34L66 66L34 66Z',Y)+R(70,36,26,26,TL,5);
+ART.iword=()=>R(8,26,84,48,'#fff',12)+`<text x="50" y="62" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="${PU}" stroke="none">one</text>`+P('M20 82L80 82','none','stroke="#ff8fc7" stroke-width="4"');
+ART.igreat=()=>`<text x="50" y="76" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="76" fill="${PK}" stroke="${K}" stroke-width="3" paint-order="stroke">&gt;</text>`+star(20,24,12,5,Y,'stroke-width="2"')+C(82,24,6,B);
+ART.imore=()=>C(30,36,15,PK)+C(30,70,15,PK)+C(70,36,15,B)+C(70,70,15,B)+C(52,52,8,W,NS)+`<text x="50" y="58" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="${K}" stroke="none"></text>`;
+ART.ipat=()=>numTile(4,32,28,'2',PK)+numTile(36,32,28,'5',Y)+numTile(68,32,28,'2',PK)+P('M20 82L80 82M72 76L82 82L72 88','none','stroke="#9b6bd6" stroke-width="4"');
+ART.iord=()=>[0,1,2,3].map(i=>C(18+i*21,56-i*2,9,[PK,Y,B,G][i])).join('')+`<text x="50" y="34" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="26" fill="${K}" stroke="none">1st</text>`+P('M10 76L90 76','none','stroke-width="3"');
+ART.isort=()=>R(10,58,16,30,PK,4)+R(34,44,16,44,Y,4)+R(58,28,16,60,B,4)+P('M8 20L86 20M76 12L88 20L76 28','none','stroke="#9b6bd6" stroke-width="4.5"');
+ART.ieo=()=>C(30,50,24,PK)+C(70,50,24,B)+`<text x="30" y="60" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="${K}" stroke="none">2</text><text x="70" y="60" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="${K}" stroke="none">3</text>`;
+ART.iclock=()=>C(50,50,40,'#fff')+C(50,50,3.5,K)+P('M50 50L50 24','none','stroke-width="5"')+P('M50 50L68 50','none','stroke-width="5"')+[0,3,6,9].map(h=>{const a=h*Math.PI/6;return C(50+32*Math.sin(a),50-32*Math.cos(a),2.4,K,NS);}).join('');
+ART.ilen=()=>R(8,34,84,26,Y,6)+[22,38,54,70,86].map(x=>Ln(x,34,x,46,'stroke-width="3"')).join('')+P('M10 78L90 78M18 72L8 78L18 84M82 72L92 78L82 84','none','stroke="#ff6fae" stroke-width="3.6"');
+ART.iscale=()=>P('M50 84L50 28','none','stroke-width="5"')+P('M30 90L70 90','none','stroke-width="6"')+P('M14 36L86 24','none','stroke-width="5"')+P('M8 40L34 40L30 56Q20 62 12 56Z',PK)+P('M70 28L96 28L92 44Q82 50 74 44Z',B)+C(50,26,6,Y);
+ART.ibar=()=>P('M12 12L12 88L92 88','none','stroke-width="4"')+R(22,56,14,32,PK,3)+R(42,30,14,58,Y,3)+R(62,44,14,44,B,3);
+ART.ibond=()=>C(50,26,17,Y)+C(26,74,17,PK)+C(74,74,17,B)+P('M42 40L32 58M58 40L68 58','none','stroke-width="3.5"');
+ART.istory=()=>R(14,14,72,72,'#fff',12)+P('M30 36L70 36M30 50L70 50M30 64L56 64','none','stroke="#cdb4f6" stroke-width="5"')+C(76,76,16,PK)+`<text x="76" y="86" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="26" fill="#fff" stroke="none">+</text>`;
+ART.imix=()=>star(50,52,46,20,Y)+face(50,50,1.2)+blush(34,66,62);
+// ---------- shape pieces for patterns (drawn centred in 100x100) ----------
+const SH={
+ circle:c=>C(50,50,32,c),
+ square:c=>R(20,20,60,60,c,8),
+ triangle:c=>P('M50 14L88 82L12 82Z',c),
+ star:c=>star(50,52,42,18,c),
+ heart:c=>P('M50 86Q10 56 12 34Q14 14 32 14Q46 14 50 30Q54 14 68 14Q86 14 88 34Q90 56 50 86Z',c),
+ diamond:c=>P('M50 10L86 50L50 90L14 50Z',c),
+ hexagon:c=>P('M50 10L84 30L84 70L50 90L16 70L16 30Z',c),
+ oval:c=>E(50,50,40,26,c)
+};
+
+// ===== Question generators — Safaa Safiyyah Number Land =====
+const LV={easy:[1,10],mid:[11,30],adv:[31,50]};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sample=(a,n)=>shuffle(a).slice(0,n);
+const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS={20:'twenty',30:'thirty',40:'forty',50:'fifty'};
+const NW=n=>n<20?ONES[n]:(n%10===0?TENS[n]:TENS[n-n%10]+'-'+ONES[n%10]);
+const OO=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth','thirteenth','fourteenth','fifteenth','sixteenth','seventeenth','eighteenth','nineteenth'];
+const ORDW=n=>n<20?OO[n]:(n===20?'twentieth':n===30?'thirtieth':TENS[n-n%10]+'-'+OO[n%10]);
+const ord=n=>{const m=n%100;if(m>=11&&m<=13)return n+'th';return n+({1:'st',2:'nd',3:'rd'}[n%10]||'th');};
+const NAMES={apple:'apple',ball:'ball',balloon:'balloon',flower:'flower',fish:'fish',car:'car',book:'book',cupcake:'cupcake',duck:'duck',star:'star',watermelon:'watermelon',feather:'feather',pencil:'pencil',cup:'cup',gift:'box'};
+const PLURAL={fish:'fish'};
+const plu=(k,n)=>n===1?NAMES[k]:(PLURAL[k]||NAMES[k]+'s');
+const COLS=[PK,Y,B,G,O,PU,TL];
+
+// ----- drawing helpers -----
+const art=(k,x,y,size)=>{const s=size/100;return `<g transform="translate(${x} ${y}) scale(${s})"><g stroke="${K}" stroke-width="${(2.3/s).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round">${ART[k]()}</g></g>`;};
+const shp=(nm,c,x,y,size)=>{const s=size/100;return `<g transform="translate(${x} ${y}) scale(${s})"><g stroke="${K}" stroke-width="${(2.8/s).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round">${SH[nm](c)}</g></g>`;};
+const sv=(vb,inner,cls='')=>`<svg class="${cls}" viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+const txt=(x,y,s,t,f=K,a='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${s}" fill="${f}" ${a}>${t}</text>`;
+const tileN=(v,c='')=>`<div class="tl ${c}">${v}</div>`;
+const ARR_R='<svg class="arr" viewBox="0 0 120 24" aria-hidden="true"><path d="M4 12L112 12M98 3L112 12L98 21" fill="none" stroke="#ff6fae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARR_L='<svg class="arr" viewBox="0 0 120 24" aria-hidden="true"><path d="M116 12L8 12M22 3L8 12L22 21" fill="none" stroke="#ff6fae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const dirbar=(label,left=false)=>`<div class="dirbar">${left?ARR_L:''}<span>${label}</span>${left?'':ARR_R}</div>`;
+const arrowBar=(l1,l2)=>`<div class="dirbar two"><span>${l1}</span>${sv('0 0 120 24','<path d="M4 12L112 12M98 3L112 12L98 21" fill="none" stroke="#ff6fae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>','arr')}<span>${l2}</span></div>`;
+function numAns(ans,lv,lo,hi){
+  if(lv==='adv')return {ui:'keypad',ans};
+  const n=lv==='easy'?3:4,set=new Set([ans]);let g=0;
+  if(lo===undefined){lo=lv==='easy'?0:5;hi=lv==='easy'?12:36;}
+  while(set.size<n&&g++<300){const d=rnd(-4,4),v=ans+d;if(d&&v>=lo&&v<=hi)set.add(v);}
+  return {ui:'opts',layout:'num',opts:shuffle([...set]).map(v=>({k:v,html:String(v)})),ans};
+}
+const trow=(items)=>`<div class="trow" style="--n:${items.length>7?Math.ceil(items.length/2):items.length}">${items.join('')}</div>`;
+const qtile='<div class="tl q">?</div>';
+
+const GEN={};
+// 1 ---- number sequencing
+GEN.seq=lv=>{
+  const [lo,hi]=LV[lv],len=lv==='adv'?6:5,desc=lv!=='easy'&&Math.random()<.5;
+  const s=desc?rnd(lo+len-1,hi):rnd(lo,hi-len+1);
+  const arr=Array.from({length:len},(_,i)=>desc?s-i:s+i),h=rnd(1,len-2);
+  return {prompt:'What number is missing?',vis:trow(arr.map((v,i)=>i===h?qtile:tileN(v)))+dirbar(desc?'counting down':'counting up'),...numAns(arr[h],lv)};
+};
+// 2 ---- shape patterns
+const SHN=Object.keys(SH);
+GEN.shapes=lv=>{
+  const unitP=lv==='easy'?['AB']:lv==='mid'?['AAB','ABB','ABC']:['ABCD','AABB','ABBC','AABC'];
+  const u=pick(unitP),letters=[...new Set(u)],shapes=sample(SHN,letters.length),cols=sample(COLS,letters.length);
+  const tok={};letters.forEach((l,i)=>tok[l]={s:shapes[i],c:cols[i]});
+  const ul=u.length,len=ul*2+(ul>2?0:1),seq=Array.from({length:len+1},(_,i)=>tok[u[i%ul]]);
+  const ans=seq[len],show=seq.slice(0,len);
+  const key=t=>t.s+t.c;let opts=[ans];
+  const others=letters.map(l=>tok[l]).filter(t=>key(t)!==key(ans));
+  shuffle(others).forEach(t=>{if(opts.length<(lv==='easy'?3:4)&&!opts.some(o=>key(o)===key(t)))opts.push(t);});
+  let g=0;while(opts.length<(lv==='easy'?3:4)&&g++<100){const t=lv==='adv'&&Math.random()<.5?{s:ans.s,c:pick(COLS)}:{s:pick(SHN),c:pick(COLS)};if(!opts.some(o=>key(o)===key(t)))opts.push(t);}
+  const cell=t=>sv('0 0 100 100',shp(t.s,t.c,0,0,100),'shp');
+  return {prompt:'What comes next?',vis:trow(show.map(t=>`<div class="tl shape">${cell(t)}</div>`).concat(['<div class="tl shape q">?</div>']))+dirbar('keep going'),
+    ui:'opts',layout:'shapes',opts:shuffle(opts).map(t=>({k:key(t),html:cell(t)})),ans:key(ans)};
+};
+// 3 ---- spelling for numbers
+GEN.words=lv=>{
+  const [lo,hi]=LV[lv],n=rnd(lv==='easy'?1:lo,hi),w=NW(n);
+  const card=`<div class="numcard">${n}</div>`;
+  if(lv==='easy'){
+    const pool=new Set();for(let d=-3;d<=3;d++)if(d&&n+d>=1&&n+d<=12)pool.add(n+d);
+    const conf={13:30,14:40,15:50,30:13,40:14,50:15};if(conf[n]&&conf[n]<=50)pool.add(conf[n]);
+    const ds=sample([...pool],2);
+    return {prompt:'Which word spells this number?',vis:card,ui:'opts',layout:'words',opts:shuffle([n,...ds]).map(v=>({k:v,html:NW(v)})),ans:n};
+  }
+  if(lv==='mid')return {prompt:'Tap the missing letters',vis:card,ui:'letters',word:w};
+  return {prompt:'Type the number word',vis:card,ui:'typed',word:w};
+};
+// 4 ---- greater or smaller
+GEN.greater=lv=>{
+  const [lo,hi]=LV[lv];
+  if(lv==='easy'){
+    let a=rnd(lo,hi),b;do{b=rnd(lo,hi);}while(b===a);const big=Math.random()<.5;
+    return {prompt:big?'Which number is greater?':'Which number is smaller?',vis:'',ui:'opts',layout:'cards',opts:[a,b].map(v=>({k:v,html:String(v)})),ans:big?Math.max(a,b):Math.min(a,b)};
+  }
+  if(lv==='mid'){
+    const set=new Set();while(set.size<3)set.add(rnd(lo,hi));const arr=[...set],big=Math.random()<.5;
+    return {prompt:big?'Which number is the greatest?':'Which number is the smallest?',vis:'',ui:'opts',layout:'cards',opts:arr.map(v=>({k:v,html:String(v)})),ans:big?Math.max(...arr):Math.min(...arr)};
+  }
+  const same=Math.random()<.15;let a=rnd(lo,hi),b=same?a:rnd(lo,hi);if(!same)while(b===a)b=rnd(lo,hi);
+  const sign=a>b?'gt':a<b?'lt':'eq';
+  return {prompt:'Which sign is correct?',vis:`<div class="cmp"><b>${a}</b><i>?</i><b>${b}</b></div>`,ui:'opts',layout:'signs',opts:[{k:'gt',html:'&gt;'},{k:'lt',html:'&lt;'},{k:'eq',html:'='}],ans:sign};
+};
+// 5 ---- more or less
+GEN.more=lv=>{
+  const more=Math.random()<.5;
+  if(lv==='easy'){
+    const item=pick(['apple','ball','flower','cupcake','duck','balloon','fish']);let a=rnd(1,10),b;do{b=rnd(1,10);}while(b===a);
+    const grp=n=>sv('0 0 200 90',Array.from({length:n},(_,i)=>art(item,6+(i%5)*38,(i<5?4:46),34)).join(''),'grp');
+    return {prompt:more?'Which group has MORE?':'Which group has LESS?',vis:'',ui:'opts',layout:'groups',opts:[a,b].map(n=>({k:n,html:grp(n)})),ans:more?Math.max(a,b):Math.min(a,b)};
+  }
+  const [lo,hi]=LV[lv];let m,d;
+  if(more){d=rnd(2,lv==='mid'?6:9);m=rnd(lo,hi-d);}else{d=rnd(2,lv==='mid'?6:9);m=rnd(lo+d,hi);}
+  const ans=more?m+d:m-d,col=more?'#2fa85a':'#ff6fae';
+  const up=sv('0 0 40 40',more?`<path d="M20 34L20 8M8 20L20 8L32 20" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="M20 6L20 32M8 20L20 32L32 20" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,'upd');
+  return {prompt:more?'Find the number that is MORE':'Find the number that is LESS',vis:`<div class="stmt"><b class="d">${d}</b> ${more?'more':'less'} than <b>${m}</b> ${up}<i>?</i></div>`,...numAns(ans,lv,lv==='easy'?0:Math.max(1,lo-6),hi+6)};
+};
+// 6 ---- number patterns (repeating, no skip counting)
+GEN.numpat=lv=>{
+  const [lo,hi]=LV[lv];
+  const unitP=lv==='easy'?['AB','AB','ABC']:lv==='mid'?['AAB','ABB','ABC','AB']:['ABCD','AABB','ABBC','ABC'];
+  const u=pick(unitP),letters=[...new Set(u)],nums=sample(Array.from({length:hi-lo+1},(_,i)=>lo+i),letters.length),tok={};
+  letters.forEach((l,i)=>tok[l]=nums[i]);
+  const ul=u.length,len=ul*2+(ul>2?0:1),seq=Array.from({length:len+1},(_,i)=>tok[u[i%ul]]);
+  return {prompt:'What number comes next?',vis:trow(seq.slice(0,len).map(v=>tileN(v)).concat([qtile]))+dirbar('the pattern repeats'),...numAns(seq[len],lv,Math.max(0,lo-2),hi+2)};
+};
+// 7 ---- ordinal numbers
+GEN.ordinal=lv=>{
+  const [lo,hi]=LV[lv];
+  if(lv==='easy'){
+    const k=rnd(1,10),cs=shuffle([PK,Y,B,G,O,PU,TL,PK,Y,B]);
+    const orb=c=>sv('0 0 100 100',`<g stroke="${K}" stroke-width="3">${C(50,52,38,c)}${face(50,54,1.5)}</g>`,'shp');
+    return {prompt:`Tap the ${ord(k)} one`,vis:`<div class="startnote">Count from here <svg class="arr" viewBox="0 0 120 24"><path d="M4 12L112 12M98 3L112 12L98 21" fill="none" stroke="#ff6fae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`,ui:'opts',layout:'orbs',opts:cs.map((c,i)=>({k:i+1,html:orb(c)})),ans:k};
+  }
+  if(lv==='mid'){
+    const n=rnd(lo,hi),set=new Set([n]);while(set.size<3){const v=rnd(lo,hi);set.add(v);}
+    return {prompt:`Which one is the ${ORDW(n)}?`,vis:`<div class="numcard small">${ORDW(n)}</div>`,ui:'opts',layout:'num',opts:shuffle([...set]).map(v=>({k:v,html:ord(v)})),ans:n};
+  }
+  const before=Math.random()<.5,n=rnd(lo+1,hi-1),ans=before?n-1:n+1,set=new Set([ans]);
+  while(set.size<3){const v=n+rnd(-3,3);if(v!==n&&v>=lo-1&&v<=hi+1)set.add(v);}
+  return {prompt:`What comes ${before?'BEFORE':'AFTER'} ${ord(n)}?`,vis:`<div class="numcard small">${ord(n)}</div>`+dirbar(before?'before':'after',before),ui:'opts',layout:'num',opts:shuffle([...set]).map(v=>({k:v,html:ord(v)})),ans};
+};
+// 8 ---- arranging numbers
+GEN.sort=lv=>{
+  const [lo,hi]=LV[lv],cnt=lv==='easy'?4:lv==='mid'?5:6,asc=Math.random()<.5,set=new Set();
+  while(set.size<cnt)set.add(rnd(lo,hi));const arr=[...set];
+  const exp=arr.slice().sort((a,b)=>asc?a-b:b-a);
+  return {prompt:asc?'Tap the numbers from smallest to biggest':'Tap the numbers from biggest to smallest',
+    vis:`<div class="dirbar two big"><span>${asc?'smallest':'biggest'}</span>${sv('0 0 120 24','<path d="M4 12L112 12M98 3L112 12L98 21" fill="none" stroke="#ff6fae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>','arr')}<span>${asc?'biggest':'smallest'}</span></div>`,ui:'order',items:arr,exp};
+};
+// 9 ---- even and odd
+GEN.evenodd=lv=>{
+  const [lo,hi]=LV[lv];
+  if(lv==='mid'){
+    const even=Math.random()<.5,want=even?0:1,ans=(()=>{let v;do{v=rnd(lo,hi);}while(v%2!==want);return v;})(),set=new Set([ans]);
+    while(set.size<3){const v=rnd(lo,hi);if(v%2!==want)set.add(v);}
+    return {prompt:even?'Which number is EVEN?':'Which number is ODD?',vis:'',ui:'opts',layout:'cards',opts:shuffle([...set]).map(v=>({k:v,html:String(v)})),ans};
+  }
+  const n=rnd(lo,hi);
+  return {prompt:'Is this number even or odd?',vis:`<div class="numcard">${n}</div>`,ui:'opts',layout:'eo',opts:[{k:'even',html:'Even'},{k:'odd',html:'Odd'}],ans:n%2?'odd':'even'};
+};
+// 10 ---- time (o'clock)
+const clockSvg=h=>{let t='';for(let i=1;i<=12;i++){const a=i*Math.PI/6;t+=`<text x="${(50+36*Math.sin(a)).toFixed(1)}" y="${(50-36*Math.cos(a)+3.8).toFixed(1)}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="11" fill="${K}">${i}</text>`;}
+  const a=h*Math.PI/6;
+  return `<svg class="clk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fff" stroke="${K}" stroke-width="3"/><circle cx="50" cy="50" r="43" fill="none" stroke="${LP}" stroke-width="2"/>${t}<line x1="50" y1="50" x2="50" y2="27" stroke="${PU}" stroke-width="3.4" stroke-linecap="round"/><line x1="50" y1="50" x2="${(50+18*Math.sin(a)).toFixed(1)}" y2="${(50-18*Math.cos(a)).toFixed(1)}" stroke="${PK}" stroke-width="5.4" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="${K}"/></svg>`;};
+const hr=h=>((h-1)%12+12)%12+1;
+GEN.time=lv=>{
+  const h=rnd(1,12),oc=x=>`${x} o'clock`;
+  if(lv==='easy'){
+    const set=new Set([h]);while(set.size<3)set.add(rnd(1,12));
+    return {prompt:'What time is it?',vis:`<div class="clkbox">${clockSvg(h)}</div>`,ui:'opts',layout:'words',opts:shuffle([...set]).map(v=>({k:v,html:oc(v)})),ans:h};
+  }
+  if(lv==='mid'){
+    const set=new Set([h]);while(set.size<3)set.add(rnd(1,12));
+    return {prompt:`Which clock shows ${oc(h)}?`,vis:`<div class="numcard small">${oc(h)}</div>`,ui:'opts',layout:'clocks',opts:shuffle([...set]).map(v=>({k:v,html:clockSvg(v)})),ans:h};
+  }
+  const d=rnd(1,4),later=Math.random()<.6,ans=hr(later?h+d:h-d),set=new Set([ans]);
+  while(set.size<4){const v=hr(h+rnd(-5,5));if(v!==h)set.add(v);}
+  return {prompt:`What time is it ${d} hour${d>1?'s':''} ${later?'LATER':'BEFORE'}?`,vis:`<div class="clkbox">${clockSvg(h)}</div><div class="stmt">${later?'':''}<b>${d}</b> hour${d>1?'s':''} ${later?'later':'before'}</div>`,ui:'opts',layout:'words',opts:shuffle([...set]).map(v=>({k:v,html:oc(v)})),ans};
+};
+// 11 ---- length
+const ribbon=(x,y,w,c)=>`<rect x="${x}" y="${y}" width="${w}" height="26" rx="13" fill="${c}" stroke="${K}" stroke-width="3"/><rect x="${x+10}" y="${y+6}" width="${Math.max(10,w-30)}" height="5" rx="2.5" fill="#fff" opacity=".5"/>`;
+const clipRow=(x,y,u,n)=>Array.from({length:n},(_,i)=>{const cx=x+i*u;return `<rect x="${cx+3}" y="${y}" width="${u-6}" height="18" rx="9" fill="none" stroke="#7a4fc0" stroke-width="3.4"/><rect x="${cx+9}" y="${y+5}" width="${u-14}" height="8" rx="4" fill="none" stroke="#7a4fc0" stroke-width="2.6"/>`;}).join('');
+const carRow=(x,y,u,n)=>Array.from({length:n},(_,i)=>art('car',x+i*u-3,y-4,u+6)).join('');
+GEN.length=lv=>{
+  if(lv==='easy'){
+    const longer=Math.random()<.5,cs=sample([PK,B,Y,G,O,PU],2);let w1=rnd(90,340),w2;do{w2=rnd(90,340);}while(Math.abs(w1-w2)<45);
+    const rb=(w,c)=>sv('0 0 380 36',ribbon(8,5,w,c),'rib');
+    return {prompt:longer?'Tap the LONGER ribbon':'Tap the SHORTER ribbon',vis:'',ui:'opts',layout:'stack',opts:[{k:'a',html:rb(w1,cs[0])},{k:'b',html:rb(w2,cs[1])}],ans:(w1>w2)===longer?'a':'b'};
+  }
+  if(lv==='mid'){
+    const n=rnd(2,10),u=34;
+    return {prompt:'How many clips long is the ribbon?',vis:`<div class="scene">${sv('0 0 400 76',ribbon(20,6,n*u,pick([PK,B,G,O]))+clipRow(20,40,u,n))}</div>`,...numAns(n,'mid',1,12)};
+  }
+  const n1=rnd(2,8);let n2;do{n2=rnd(2,8);}while(n2===n1);const u=44,cs=sample([PK,B,G,O],2),big=Math.max(n1,n2);
+  return {prompt:'How many cars longer is the longer ribbon?',vis:`<div class="scene">${sv('0 0 400 190',ribbon(20,6,n1*u,cs[0])+carRow(20,36,u,n1)+ribbon(20,100,n2*u,cs[1])+carRow(20,130,u,n2))}</div>`,ui:'keypad',ans:Math.abs(n1-n2)};
+};
+// 12 ---- weight (balance scale)
+const WT={feather:1,pencil:2,cup:3,apple:4,ball:5,book:6,gift:7,watermelon:9};
+function scaleSvg(l,r,heavy,small){
+  const ang=heavy==='L'?-14:14,rad=ang*Math.PI/180,px=150,py=64,half=100;
+  const lx=px-half*Math.cos(rad),ly=py-half*Math.sin(rad),rx=px+half*Math.cos(rad),ry=py+half*Math.sin(rad);
+  const pan=(x,y,k)=>`<line x1="${x}" y1="${y}" x2="${x-30}" y2="${y+40}" stroke="${K}" stroke-width="2.6"/><line x1="${x}" y1="${y}" x2="${x+30}" y2="${y+40}" stroke="${K}" stroke-width="2.6"/><path d="M${x-40} ${y+40}Q${x} ${y+66} ${x+40} ${y+40}Z" fill="${TL}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>${art(k,x-26,y-10,52)}`;
+  return sv('0 0 300 150',`<path d="M126 140L174 140L162 120L138 120Z" fill="${PU}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><rect x="144" y="64" width="12" height="62" fill="${LP}" stroke="${K}" stroke-width="3"/>${pan(lx,ly,l)}${pan(rx,ry,r)}<line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="${K}" stroke-width="8" stroke-linecap="round"/><line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="${Y}" stroke-width="3.4" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="9" fill="${Y}" stroke="${K}" stroke-width="3"/>`,small?'scl small':'scl');
+}
+const itemBtn=k=>sv('0 0 100 100',art(k,0,0,100),'wi')+`<span class="wn">${NAMES[k]}</span>`;
+GEN.weight=lv=>{
+  const keys=Object.keys(WT);
+  if(lv==='adv'){
+    const [lt,md,hv]=sample(keys,3).sort((a,b)=>WT[a]-WT[b]);
+    const heavy=Math.random()<.5,sc=(hi,lo)=>{const hl=Math.random()<.5;return hl?scaleSvg(hi,lo,'L',true):scaleSvg(lo,hi,'R',true);};
+    return {prompt:heavy?'Which one is the HEAVIEST?':'Which one is the LIGHTEST?',vis:`<div class="scales">${sc(hv,md)}${sc(md,lt)}</div>`,ui:'opts',layout:'items',opts:shuffle([lt,md,hv]).map(k=>({k,html:itemBtn(k)})),ans:heavy?hv:lt};
+  }
+  let a,b;do{[a,b]=sample(keys,2);}while(Math.abs(WT[a]-WT[b])<(lv==='easy'?4:2));
+  const heavyAsk=lv==='easy'?true:Math.random()<.4,hv=WT[a]>WT[b]?a:b,lt=hv===a?b:a;
+  const leftHeavy=Math.random()<.5,L=leftHeavy?hv:lt,R=leftHeavy?lt:hv;
+  return {prompt:heavyAsk?'Which one is HEAVIER?':'Which one is LIGHTER?',vis:`<div class="scales">${scaleSvg(L,R,leftHeavy?'L':'R')}</div>`,ui:'opts',layout:'items2',opts:shuffle([a,b]).map(k=>({k,html:itemBtn(k)})),ans:heavyAsk?hv:lt};
+};
+// 13 ---- bar graphs
+const BCOL=[PK,Y,B,G,O];
+function barSvg(items,vals,ymax){
+  const x0=44,y0=190,top=12,step=(y0-top)/ymax,n=items.length,slot=(330-x0)/n,bw=Math.min(52,slot*.58);
+  let s='';
+  for(let i=0;i<=ymax;i++){const y=y0-i*step;s+=`<line x1="${x0}" y1="${y}" x2="332" y2="${y}" stroke="${i?LP:K}" stroke-width="${i?1.6:3}"/>`+txt(28,y+5.5,16,i,K);}
+  s+=`<line x1="${x0}" y1="${top-4}" x2="${x0}" y2="${y0}" stroke="${K}" stroke-width="3"/>`;
+  items.forEach((k,i)=>{const cx=x0+slot*(i+.5),h=vals[i]*step;s+=`<rect x="${cx-bw/2}" y="${y0-h}" width="${bw}" height="${h}" rx="6" fill="${BCOL[i%5]}" stroke="${K}" stroke-width="3"/>`+art(k,cx-24,y0+6,48);});
+  return sv('0 0 340 246',s,'bar');
+}
+GEN.bar=lv=>{
+  const cnt=lv==='easy'?3:lv==='mid'?4:5,ymax=lv==='easy'?6:lv==='mid'?8:10;
+  const items=sample(['apple','ball','flower','fish','car','cupcake','duck','book','balloon'],cnt);
+  let vals;
+  const gen=()=>Array.from({length:cnt},()=>rnd(1,ymax));
+  const uniq=a=>new Set(a).size===a.length;
+  do{vals=gen();}while(lv==='easy'&&!uniq(vals));
+  const chart=`<div class="chart">${barSvg(items,vals,ymax)}</div>`;
+  const mk=()=>{const t=lv==='easy'?pick(['most','least','count']):lv==='mid'?pick(['count','count','morethan','most','least']):pick(['morethan','total','fewer','morethan']);return t;};
+  let t=mk(),guard=0;
+  if(t==='most'||t==='least'){while(!(()=>{const m=t==='most'?Math.max(...vals):Math.min(...vals);return vals.filter(v=>v===m).length===1;})()&&guard++<200)vals=gen();}
+  const ch=`<div class="chart">${barSvg(items,vals,ymax)}</div>`;
+  if(t==='most'||t==='least'){
+    const m=t==='most'?Math.max(...vals):Math.min(...vals),idx=vals.indexOf(m);
+    return {prompt:t==='most'?'Which one has the MOST?':'Which one has the LEAST?',vis:ch,ui:'opts',layout:'items',opts:items.map(k=>({k,html:sv('0 0 100 100',art(k,0,0,100),'wi')})),ans:items[idx]};
+  }
+  if(t==='count'){const i=rnd(0,cnt-1);return {prompt:`How many ${plu(items[i],2)}?`,vis:ch,...numAns(vals[i],lv==='adv'?'mid':lv,0,ymax+3)};}
+  const [i,j]=sample([...Array(cnt).keys()],2);
+  if(t==='morethan'){
+    if(vals[i]===vals[j]){vals[i]=Math.min(ymax,vals[j]+rnd(1,3));if(vals[i]===vals[j])vals[j]=Math.max(1,vals[i]-2);}
+    const a=vals[i]>vals[j]?i:j,b=a===i?j:i,ch2=`<div class="chart">${barSvg(items,vals,ymax)}</div>`;
+    return {prompt:`How many more ${plu(items[a],2)} than ${plu(items[b],2)}?`,vis:ch2,...numAns(vals[a]-vals[b],lv==='adv'?'adv':'mid',0,ymax)};
+  }
+  if(t==='fewer'){
+    if(vals[i]===vals[j]){vals[i]=Math.min(ymax,vals[j]+rnd(1,3));if(vals[i]===vals[j])vals[j]=Math.max(1,vals[i]-2);}
+    const a=vals[i]<vals[j]?i:j,b=a===i?j:i,ch2=`<div class="chart">${barSvg(items,vals,ymax)}</div>`;
+    return {prompt:`How many fewer ${plu(items[a],2)} than ${plu(items[b],2)}?`,vis:ch2,ui:'keypad',ans:vals[b]-vals[a]};
+  }
+  return {prompt:`How many ${plu(items[i],2)} and ${plu(items[j],2)} altogether?`,vis:ch,ui:'keypad',ans:vals[i]+vals[j]};
+};
+// 14 ---- number bonds
+GEN.bond=lv=>{
+  const [lo,hi]=LV[lv],whole=rnd(lv==='easy'?2:lo,hi),p1=rnd(1,whole-1),p2=whole-p1,hid=Math.random()<.2?'w':Math.random()<.5?'a':'b';
+  const nd=(x,y,v,c,h)=>h?`<circle cx="${x}" cy="${y}" r="38" fill="#fff" stroke="#ff6fae" stroke-width="5" stroke-dasharray="9 8"/>`+txt(x,y+14,44,'?','#ff6fae'):`<circle cx="${x}" cy="${y}" r="38" fill="${c}" stroke="${K}" stroke-width="4"/>`+txt(x,y+13,38,v,K);
+  const svg_=sv('0 0 300 226',`<line x1="130" y1="82" x2="92" y2="130" stroke="${K}" stroke-width="5" stroke-linecap="round"/><line x1="170" y1="82" x2="208" y2="130" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`+nd(150,46,whole,Y,hid==='w')+nd(78,170,p1,PK,hid==='a')+nd(222,170,p2,B,hid==='b'),'bond');
+  const ans=hid==='w'?whole:hid==='a'?p1:p2;
+  return {prompt:hid==='w'?'Put the two parts together':'Find the missing part',vis:`<div class="chart">${svg_}</div>`,...numAns(ans,lv,lv==='easy'?0:Math.max(1,lo-8),hi)};
+};
+// 15 ---- story sums
+const GIRLS=['Safaa','Safiyyah','Aisha','Hana','Maryam','Zara','Amina'],BOYS=['Amir','Ali','Yusuf','Omar','Adam','Hamza','Zayd'];
+GEN.story=lv=>{
+  const [lo,hi]=LV[lv],item=pick(['apple','ball','balloon','flower','fish','car','book','cupcake','duck']);
+  const girl=Math.random()<.5,n1=pick(girl?GIRLS:BOYS),n2=pick(Math.random()<.5?GIRLS:BOYS),pr=girl?'She':'He';
+  const kind=pick(['join','together','take','take']);
+  let a,b,ans;
+  if(kind==='join'||kind==='together'){
+    if(lv==='easy'){a=rnd(1,8);b=rnd(1,10-a);}else if(lv==='mid'){a=rnd(5,24);b=rnd(Math.max(2,11-a),30-a);}else{a=rnd(12,40);b=rnd(Math.max(3,31-a),50-a);}
+    ans=a+b;
+  }else{
+    if(lv==='easy'){a=rnd(3,10);b=rnd(1,a-1);}else if(lv==='mid'){a=rnd(12,30);b=rnd(2,Math.min(a-1,15));}else{a=rnd(31,50);b=rnd(3,Math.min(a-1,25));}
+    ans=a-b;
+  }
+  let n2b=n2;while(n2b===n1)n2b=pick(BOYS.concat(GIRLS));
+  const t=kind==='join'?`${n1} has <b>${a}</b> ${plu(item,a)}. ${pr} gets <b>${b}</b> more. How many ${plu(item,2)} does ${n1} have now?`
+    :kind==='together'?`${n1} has <b>${a}</b> ${plu(item,a)}. ${n2b} has <b>${b}</b> ${plu(item,b)}. How many ${plu(item,2)} do they have altogether?`
+    :`${n1} has <b>${a}</b> ${plu(item,a)}. ${pr} gives <b>${b}</b> to ${n2b}. How many ${plu(item,2)} are left?`;
+  let pic;
+  if(lv==='easy'){
+    const sm=(n,fade)=>Array.from({length:n},(_,i)=>art(item,i*34,0,32)).join('');
+    if(kind==='take')pic=sv(`0 0 ${a*34} 36`,Array.from({length:a},(_,i)=>`<g opacity="${i>=a-b?.28:1}">${art(item,i*34,2,32)}</g>`).join(''),'row');
+    else pic=sv(`0 0 ${a*34+(b?b*34+16:0)} 36`,Array.from({length:a},(_,i)=>art(item,i*34,2,32)).join('')+Array.from({length:b},(_,i)=>art(item,(a)*34+10+i*34,2,32)).join('')+txt(a*34+4,27,28,'+',PU),'row');
+    pic=`<div class="pic-row">${pic}</div>`;
+  } else pic=`<div class="story-pic">${sv('0 0 100 100',art(item,0,0,100),'art')}</div>`;
+  return {prompt:'Read and solve',vis:`${pic}<div class="storytxt">${t}</div>`,...numAns(ans,lv,lv==='easy'?0:Math.max(1,lo-8),hi+4)};
+};
+const TOPICIDS=['seq','shapes','words','greater','more','numpat','ordinal','sort','evenodd','time','length','weight','bar','bond','story'];
+
+// ===== Topics and interface text — Safaa Safiyyah Number Land =====
+const THEMES=[
+{id:'seq',icon:'iseq',col:'#ff8fc7',name:'Number Sequencing',d:{easy:'Numbers 1 to 10',mid:'Numbers 11 to 30',adv:'Numbers 31 to 50'}},
+{id:'shapes',icon:'ishape',col:'#b79af0',name:'Shape Patterns',d:{easy:'Two shapes repeat',mid:'Longer patterns',adv:'Tricky patterns'}},
+{id:'words',icon:'iword',col:'#ff8fc7',name:'Number Words',d:{easy:'Pick the spelling',mid:'Fill the letters (11 to 30)',adv:'Type the word (31 to 50)'}},
+{id:'greater',icon:'igreat',col:'#b79af0',name:'Greater or Smaller',d:{easy:'Numbers 1 to 10',mid:'Numbers 11 to 30',adv:'Signs, numbers 31 to 50'}},
+{id:'more',icon:'imore',col:'#ff8fc7',name:'More or Less',d:{easy:'Which group?',mid:'Numbers 11 to 30',adv:'Numbers 31 to 50'}},
+{id:'numpat',icon:'ipat',col:'#b79af0',name:'Number Patterns',d:{easy:'Numbers 1 to 10',mid:'Numbers 11 to 30',adv:'Numbers 31 to 50'}},
+{id:'ordinal',icon:'iord',col:'#ff8fc7',name:'Ordinal Numbers',d:{easy:'1st to 10th',mid:'11th to 30th',adv:'31st to 50th'}},
+{id:'sort',icon:'isort',col:'#b79af0',name:'Smallest to Biggest',d:{easy:'Numbers 1 to 10',mid:'Numbers 11 to 30',adv:'Numbers 31 to 50'}},
+{id:'evenodd',icon:'ieo',col:'#ff8fc7',name:'Even and Odd',d:{easy:'Numbers 1 to 10',mid:'Numbers 11 to 30',adv:'Numbers 31 to 50'}},
+{id:'time',icon:'iclock',col:'#b79af0',name:"Time (o'clock)",d:{easy:'Read the clock',mid:'Find the clock',adv:'Hours later or before'}},
+{id:'length',icon:'ilen',col:'#ff8fc7',name:'Length',d:{easy:'Which is longer?',mid:'How many clips?',adv:'How many cars?'}},
+{id:'weight',icon:'iscale',col:'#b79af0',name:'Weight',d:{easy:'Which is heavier?',mid:'Heavier or lighter',adv:'Two scales'}},
+{id:'bar',icon:'ibar',col:'#ff8fc7',name:'Bar Graphs',d:{easy:'Read a small graph',mid:'Count and compare',adv:'More, fewer, total'}},
+{id:'bond',icon:'ibond',col:'#b79af0',name:'Number Bonds',d:{easy:'Numbers 1 to 10',mid:'Numbers 11 to 30',adv:'Numbers 31 to 50'}},
+{id:'story',icon:'istory',col:'#ff8fc7',name:'Story Sums',d:{easy:'Answers up to 10',mid:'Answers 11 to 30',adv:'Answers 31 to 50'}}
+];
+const UI={theme:'Pick a topic',level:'Pick a level',mix:'Surprise Mix',easy:'Easy',mid:'Intermediate',adv:'Advanced',
+ mixD:{easy:'Easy questions from every topic',mid:'Medium questions from every topic',adv:'Hard questions from every topic'},
+ q:'Question',of:'of',back:'Back',again:'Play again',home:'Home',try:'Try again!',check:'Check',hint:'Hint',clear:'Clear',
+ cheers:['Great!','Wow!','Super!','Yay!','Well done!'],end:['Keep trying!','Good job!','Amazing!'],best:'Best',ph:'type here',reveal:'It is'};
+
+// ===== Safaa Safiyyah Number Land — game logic =====
+const LOGO='icons/logo.webp';
+const logoImg=(c='')=>`<img class="logo ${c}" src="${LOGO}" alt="The Safaa Safiyyah Publication">`;
+const $app=document.getElementById('app');
+const S={theme:null,level:null,view:'home',qs:[],i:0,stars:0};
+let Q={};
+const t=k=>UI[k];
+const getTheme=id=>THEMES.find(x=>x.id===id);
+const svgIcon=(k,c='')=>`<svg class="art ${c}" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#4b2e83" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${ART[k]()}</g></svg>`;
+const star$=(on=true,c='')=>`<svg class="st ${c}" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#4b2e83" stroke-width="5" stroke-linejoin="round">${star(50,52,46,20,on?Y:'#efe6fb')}</g></svg>`;
+const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+const bestKey=(th,lv)=>`ssnl-${th}-${lv}`;
+function render(html){ $app.innerHTML=`<div class="screen">${html}</div>`; window.scrollTo(0,0); }
+
+// ---------- screens ----------
+function showHome(){
+  S.view='home';
+  const cols=['#ff6fae','#9b6bd6','#ffb020','#3ec7b8','#ff8a3d'];let ci=0;
+  const title=['Number','Land'].map(w=>`<span class="w">${w.split('').map(ch=>`<b style="color:${cols[ci++%5]}">${ch}</b>`).join('')}</span>`).join(' ');
+  render(`<div class="home">
+    <div class="mascot">${logoImg()}</div>
+    <div class="brand1">Safaa Safiyyah</div>
+    <h1 class="brand2">${title}</h1>
+    <p class="sub">Maths fun for little learners</p>
+    <div class="langs"><button class="btn big pink" data-a="play"><span>Let's Play!</span></button></div>
+    <button class="btn small gold install" id="inst" data-a="install" hidden>Install app</button>
+    <p class="iosnote" id="iosnote" hidden>To install: tap <b>Share</b>, then <b>Add to Home Screen</b></p></div>`);
+  refreshInstall();
+}
+function topbar(title){
+  return `<div class="topbar"><button class="back" data-a="back" aria-label="Back">‹</button><div class="ttl">${title}</div><span class="sp"></span></div>`;
+}
+function showThemes(){
+  S.view='themes';
+  const all=[...THEMES,{id:'mix',icon:'imix',col:'#ffd84d',name:t('mix')}];
+  render(`${topbar(t('theme'))}<div class="grid">${all.map(x=>`<button class="card" style="--c:${x.col}" data-a="theme" data-v="${x.id}">${svgIcon(x.icon)}<span>${x.name}</span></button>`).join('')}</div>`);
+}
+function showLevels(){
+  S.view='levels';
+  const th=S.theme==='mix'?{icon:'imix',name:t('mix'),d:t('mixD')}:getTheme(S.theme);
+  const lv=[['easy','pink',1],['mid','purple',2],['adv','gold',3]];
+  render(`${topbar(t('level'))}
+   <div class="lvhead">${svgIcon(th.icon,'sm')}<span>${th.name}</span></div>
+   <div class="levels">${lv.map(([k,c,n])=>{const b=store.get(bestKey(S.theme,k));return `<button class="btn lv ${c}" data-a="level" data-v="${k}">
+      <span class="stars">${[1,2,3].map(i=>star$(i<=n)).join('')}</span>
+      <span class="lt">${t(k)}</span><span class="ld">${th.d[k]}</span>
+      ${b!==null?`<span class="bst">${t('best')}: ${b}/10</span>`:''}</button>`;}).join('')}</div>`);
+}
+
+// ---------- game ----------
+function startGame(){
+  const ids=S.theme==='mix'?sample(TOPICIDS,10):Array.from({length:10},()=>S.theme);
+  S.qs=ids; S.i=0; S.stars=0; nextQ();
+}
+function frame(inner){
+  S.view='game';
+  const n=S.qs.length;
+  render(`<div class="topbar"><button class="back" data-a="back" aria-label="Back">‹</button>
+    <div class="prog"><div class="bar"><i style="width:${(S.i/n)*100}%"></i></div><small>${t('q')} ${S.i+1} ${t('of')} ${n}</small></div>
+    <div class="sc">${star$(true,'sm')}<b id="sc">${S.stars}</b></div></div>${inner}<div id="toast"></div>`);
+}
+function toast(msg,kind){
+  const el=document.getElementById('toast'); if(!el)return;
+  el.className=kind; el.innerHTML=`<span>${msg}</span>`;
+  el.style.animation='none'; void el.offsetWidth; el.style.animation='';
+}
+function good(){
+  if(Q.locked)return; Q.locked=true;
+  if(Q.tries===0&&!Q.hinted)S.stars++;
+  const sc=document.getElementById('sc'); if(sc)sc.textContent=S.stars;
+  document.querySelector('.qvis')?.classList.add('yay');
+  toast(pick(t('cheers')),'ok');
+  setTimeout(()=>{S.i++;nextQ();},1300);
+}
+function reveal(text){
+  Q.locked=true; toast(`${t('reveal')}: ${text}`,'no'); setTimeout(()=>{S.i++;nextQ();},2400);
+}
+function nextQ(){
+  if(S.i>=S.qs.length)return showEnd();
+  const sp=GEN[S.qs[S.i]](S.level); Q={sp,tries:0,hinted:false,locked:false,val:''};
+  let ans='';
+  if(sp.ui==='opts')ans=`<div class="opts ${sp.layout}">${sp.opts.map(o=>`<button class="opt ${sp.layout}" data-a="opt" data-v="${o.k}">${o.html}</button>`).join('')}</div>`;
+  else if(sp.ui==='keypad')ans=`<div id="kdisp" class="kdisp"><span class="ph">?</span></div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" data-a="key" data-v="${n}">${n}</button>`).join('')}<button class="key clr" data-a="key" data-v="del" aria-label="Clear">⌫</button><button class="key" data-a="key" data-v="0">0</button><button class="key go" data-a="go" aria-label="Check">✓</button></div>`;
+  else if(sp.ui==='order'){
+    Q.placed=[];Q.tiles=shuffle(sp.items).map((v,k)=>({v,k,used:false}));
+    ans=`<div id="slots" class="slots"></div><div class="tiles num"></div>`;
+  }
+  else if(sp.ui==='letters'){
+    const cs=Array.from(sp.word),idx=cs.map((c,i)=>/[a-z]/.test(c)?i:-1).filter(i=>i>=0),n=idx.length,nb=n<=4?1:n<=8?2:3;
+    const blanks=shuffle(idx).slice(0,nb).sort((a,b)=>a-b),need=blanks.map(i=>cs[i]);
+    const present=new Set(cs),extra=shuffle(Array.from('abcdefghijklmnopqrstuvwxyz').filter(a=>!present.has(a))).slice(0,3);
+    Q.cs=cs;Q.blanks=blanks;Q.filled=new Set();Q.bubs=shuffle([...need,...extra]).map((l,k)=>({l,k,used:false}));
+    ans=`<div id="wordline" class="wordline"></div><div class="bubs"></div>`;
+  }
+  else if(sp.ui==='typed'){
+    Q.cs=Array.from(sp.word);Q.reveal=0;
+    ans=`<div id="dash" class="dash"></div><input id="ans" class="ans" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${t('ph')}">
+     <div class="row"><button class="btn small purple" data-a="hint">${t('hint')}</button><button class="btn small pink" data-a="check">${t('check')} ✓</button></div>`;
+  }
+  frame(`<div class="prompt">${sp.prompt}</div><div class="qvis">${sp.vis||''}</div>${ans}`);
+  if(sp.ui==='order')drawOrder();
+  if(sp.ui==='letters')drawLetters();
+  if(sp.ui==='typed'){drawDash();const inp=document.getElementById('ans');inp.addEventListener('keydown',e=>{if(e.key==='Enter')A.check();});setTimeout(()=>inp.focus(),50);}
+}
+
+// ----- choice answers -----
+function optClick(v,el){
+  if(Q.locked)return;
+  if(String(v)===String(Q.sp.ans)){el.classList.add('ok');$app.querySelectorAll('.opt').forEach(b=>b.disabled=true);good();}
+  else{Q.tries++;el.classList.add('bad');el.disabled=true;toast(t('try'),'no');}
+}
+// ----- keypad -----
+function keyClick(v){
+  if(Q.locked)return;
+  Q.val=v==='del'?Q.val.slice(0,-1):(Q.val.length<2?Q.val+v:Q.val);
+  document.getElementById('kdisp').innerHTML=Q.val?Q.val:'<span class="ph">?</span>';
+}
+function goClick(){
+  if(Q.locked||!Q.val)return;
+  const d=document.getElementById('kdisp');
+  if(+Q.val===Q.sp.ans){d.classList.add('okk');good();return;}
+  Q.tries++;d.classList.add('bad');setTimeout(()=>d.classList.remove('bad'),500);
+  if(Q.tries>=3){reveal(Q.sp.ans);return;}
+  Q.val='';d.innerHTML='<span class="ph">?</span>';toast(t('try'),'no');
+}
+// ----- order numbers -----
+function drawOrder(){
+  const n=Q.sp.items.length;
+  document.getElementById('slots').innerHTML=Array.from({length:n},(_,i)=>`<div class="slot ${Q.placed[i]!==undefined?'f':''}">${Q.placed[i]!==undefined?Q.placed[i]:''}</div>`).join('');
+  document.querySelector('.tiles').innerHTML=Q.tiles.map(x=>`<button class="tile" ${x.used?'disabled':''} data-a="tile" data-v="${x.k}">${x.v}</button>`).join('');
+}
+function tileClick(k,el){
+  if(Q.locked)return;const tl=Q.tiles[+k];if(!tl||tl.used)return;
+  if(tl.v===Q.sp.exp[Q.placed.length]){
+    tl.used=true;Q.placed.push(tl.v);drawOrder();
+    if(Q.placed.length===Q.sp.exp.length){document.getElementById('slots').classList.add('done');good();}
+  }else{Q.tries++;el.classList.add('bad');toast(t('try'),'no');setTimeout(()=>el.classList.remove('bad'),500);}
+}
+// ----- missing letters -----
+function drawLetters(){
+  let out='',run='';const flush=()=>{if(run){out+=`<span class="run">${run}</span>`;run='';}};
+  Q.cs.forEach((c,i)=>{if(Q.blanks.includes(i)&&!Q.filled.has(i)){flush();out+='<span class="blank"></span>';}else run+=c;});
+  flush();
+  const n=Q.cs.length,fs=n>7?` style="font-size:${Math.max(32,Math.floor(430/n))}px"`:'';
+  const wl=document.getElementById('wordline');wl.innerHTML=out;wl.setAttribute('style',fs?fs.slice(8,-1):'');
+  document.querySelector('.bubs').innerHTML=Q.bubs.map(b=>`<button class="bub" ${b.used?'disabled':''} data-a="bub" data-v="${b.k}">${b.l}</button>`).join('');
+}
+function bubClick(k,el){
+  if(Q.locked)return;const b=Q.bubs[+k];if(!b||b.used)return;
+  const pos=Q.blanks.find(i=>!Q.filled.has(i)&&Q.cs[i]===b.l);
+  if(pos===undefined){Q.tries++;el.classList.add('bad');toast(t('try'),'no');setTimeout(()=>el.classList.remove('bad'),500);return;}
+  Q.filled.add(pos);b.used=true;drawLetters();
+  if(Q.blanks.every(i=>Q.filled.has(i))){document.getElementById('wordline').classList.add('done');good();}
+}
+// ----- typed word -----
+function drawDash(){
+  let r=0;const L=c=>/[a-z]/.test(c);
+  document.getElementById('dash').innerHTML=Q.cs.map(c=>L(c)?(r++<Q.reveal?`<u class="f">${c}</u>`:'<u></u>'):'<em>-</em>').join('');
+}
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+function checkTyped(){
+  if(Q.locked)return;const inp=document.getElementById('ans'),v=norm(inp.value);if(!v)return;
+  if(v===norm(Q.sp.word)){inp.classList.add('okk');inp.disabled=true;good();return;}
+  Q.tries++;inp.classList.add('bad');setTimeout(()=>inp.classList.remove('bad'),500);
+  if(Q.tries>=3){inp.disabled=true;Q.reveal=99;drawDash();reveal(Q.sp.word);}else toast(t('try'),'no');
+}
+function hintTyped(){
+  if(Q.locked)return;Q.hinted=true;const total=Q.cs.filter(c=>/[a-z]/.test(c)).length;if(Q.reveal<total-1)Q.reveal++;drawDash();
+}
+
+// ---------- end ----------
+function showEnd(){
+  S.view='end';
+  const n=S.qs.length,sc=S.stars,ratio=sc/n,big=ratio>=.8?3:ratio>=.5?2:1;
+  const key=bestKey(S.theme,S.level),prev=+store.get(key)||0;if(sc>prev)store.set(key,String(sc));
+  render(`<div class="end"><div class="mascot big">${logoImg()}</div>
+   <div class="bigstars">${[1,2,3].map(i=>star$(i<=big,'xl')).join('')}</div>
+   <h2>${t('end')[big-1]}</h2><div class="score">${sc} / ${n}</div>
+   <div class="endbtns"><button class="btn big pink" data-a="again"><span>${t('again')}</span></button>
+   <button class="btn big purple" data-a="themes"><span>${t('theme')}</span></button>
+   <button class="btn big gold" data-a="home"><span>${t('home')}</span></button></div></div><div class="confetti"></div>`);
+  const cf=document.querySelector('.confetti'),cols=['#ff6fae','#9b6bd6','#ffd84d','#5ed6c8','#ffa94d','#7cc8ff'];
+  cf.innerHTML=Array.from({length:42},()=>`<i style="left:${Math.random()*100}%;background:${pick(cols)};animation-delay:${Math.random()*1.6}s;animation-duration:${2.6+Math.random()*2}s;transform:rotate(${Math.random()*360}deg)"></i>`).join('');
+}
+
+// ---------- install (PWA) ----------
+let deferredPrompt=null;
+const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+function refreshInstall(){
+  const b=document.getElementById('inst'),n=document.getElementById('iosnote');if(!b||!n)return;
+  if(standalone()){b.hidden=true;n.hidden=true;return;}
+  b.hidden=!deferredPrompt;
+  n.hidden=!(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream&&deferredPrompt===null);
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;refreshInstall();});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;refreshInstall();});
+async function doInstall(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  try{await deferredPrompt.userChoice;}catch(e){}
+  deferredPrompt=null;refreshInstall();
+}
+
+// ---------- actions ----------
+const A={
+  play(){showThemes();},
+  theme(v){S.theme=v;showLevels();},
+  level(v){S.level=v;startGame();},
+  back(){if(S.view==='levels')showThemes();else if(S.view==='themes')showHome();else if(S.view==='game')showLevels();else showHome();},
+  home(){showHome();},themes(){showThemes();},again(){startGame();},
+  opt(v,el){optClick(v,el);},key(v){keyClick(v);},go(){goClick();},
+  bub(v,el){bubClick(v,el);},tile(v,el){tileClick(v,el);},
+  check(){checkTyped();},hint(){hintTyped();},install(){doInstall();}
+};
+$app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;A[b.dataset.a]?.(b.dataset.v,b);});
+showHome();
+
+</script>
+<script>
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script></body></html>
